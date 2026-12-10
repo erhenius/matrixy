@@ -1,6 +1,6 @@
 # matriXY
 
-An 8×8 pin-matrix synth for the OP-XY (OS 1.2.1, Open-XY SDK 1.3), drawn as
+An 8×8 pin-matrix synth for the OP-XY (OS 1.2.1, machine API 1.3, builds with Open-XY SDK 1.43), drawn as
 a greyscale 3D wire terrain. Machine ID `matrixy`.
 
 ![matriXY running in the Open-XY browser preview: the 3D wire terrain with three pins, playing the chaos garden preset](https://github.com/frankoooooooo/matrixy/releases/download/v1.0.0/matrixy-screen.png)
@@ -9,7 +9,7 @@ Rows are sources and columns are destinations. Three pins patch them, and
 each pin raises a hill in the mesh where it sits. A pin only reroutes once
 it has rested for the Snap time, so moving pins during a set is silent.
 
-**SDK 1.42 collection build.** The Open-XY 0.0.8 collection for OP-XY OS 1.2.1 includes matriXY as `matrixy`. A fresh build reproduced the baseline firmware digest. For a standalone build, use this repository’s documented SDK requirements. [Collection build and verification](https://github.com/erhenius/OP-XY-Mic-Trigger/blob/c6eddfa88a5ca1095d13f3c20a773ff55aa68e36/docs/BUILDING.md#sdk-142-collection-build)
+**SDK 1.42 collection build.** The Open-XY 0.0.8 collection for OP-XY OS 1.2.1 includes matriXY as `matrixy`. A fresh build reproduced the baseline firmware digest. The standalone machine also passed the [SDK 1.43 preview, host and Blackfin build checks](https://github.com/erhenius/matrixy/pull/1). [Collection build and verification](https://github.com/erhenius/OP-XY-Mic-Trigger/blob/c6eddfa88a5ca1095d13f3c20a773ff55aa68e36/docs/BUILDING.md#sdk-142-collection-build)
 
 ## Controls
 
