@@ -1,10 +1,11 @@
 #pragma once
-#include <opxy/draw.hpp>
+#include <opxy/ui/MachineScreen.hpp>
+#include <opxy_generated/matrixy/parameters.hpp>
+#include <opxy/ui/Drawing.hpp>
 
 namespace matrixy {
 // Matches resources.display in definition.json: paths, points, nodes, texts, palette.
 // Paths 0-1 are the row wires, 2 the column wires, 3 the frame; then pins and rings.
-using Frame = opxy::draw::Frame<4, 64, 12, 0, 8>;
 // One attractor per pin. Positions are Q10 cells; times Q10 seconds.
 struct Attractor {
     opxy::i32 x, y, strength, pop, still;

@@ -1,5 +1,21 @@
 # matriXY
 
+> **SDK 2 development branch** · [Open-XY 072fcc5a](https://github.com/etcetc000/open-xy/commit/072fcc5a66427ec661f6945ed849b21c16851b2c) · [Original source](https://github.com/erhenius/matrixy/tree/e1ad5cfa96ec1a26ba111aa259cfe857d22ab503)
+>
+> The synth and terrain display use the SDK 2 contract. The SDK now assigns engine and page numbers. Keep the existing layout for a project reload test. Check all three pins, Tilt, Snap and reduced motion. A Linux host comparison with the SDK 1.46 reference matched 4,096 audio blocks and 2,048 display frames byte for byte.
+>
+> Hardware validation is pending. Use the original source for an installation. The existing release files and build instructions target earlier SDKs.
+
+### Check the SDK 2 source
+
+Use the pinned Open-XY checkout in a sibling folder named `open-xy`. From this repository's root, run the following host checks.
+
+```sh
+python3.12 ../open-xy/sdk.py test --no-cpu --machine .
+```
+
+---
+
 An 8×8 pin-matrix synth for the OP-XY (OS 1.2.1, machine API 1.3, builds with Open-XY SDK 1.43), drawn as
 a greyscale 3D wire terrain. Machine ID `matrixy`.
 

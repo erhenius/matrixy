@@ -117,26 +117,26 @@ inline void display_reset(DisplayState& state) {
 
 // Only screen work. The settle rule mirrors the engine's, so a pin drops on
 // screen when its route starts sounding.
-inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& frame) {
+inline void display(DisplayState& state, const opxy::SynthScreenInput& input, Frame& frame) {
     const bool first = !state.initialized;
-    const bool snap = first || state.track != input.track || input.reduced_motion;
-    const i32 dt = snap ? 0 : clamp(input.elapsed, 0, 205);
+    const bool snap = first || state.track != input.track().firmwareIndex() || input.reducedMotion();
+    const i32 dt = snap ? 0 : clamp(input.elapsed(), 0, 205);
     // Eases settle within about 0.15 s; reduced motion and track changes jump.
     const i32 k = snap ? unit : clamp(dt * 20, 0, unit);
-    const u32 held = pin_of(input.shown[0]), held_y = pin_of(input.shown[1]);
-    const u32 tilt = static_cast<u32>(clamp(input.slots[2], 0, 0x7fffffff) >> 16) * 20 >> 15;
+    const u32 held = pin_of(input.shown(0)), held_y = pin_of(input.shown(1));
+    const u32 tilt = static_cast<u32>(clamp(input.normalized(params::Id::Tilt).toQ31(), 0, 0x7fffffff) >> 16) * 20 >> 15;
     const i32 depth = (11468 + static_cast<i32>(tilt) * 1121) >> 5;  // the engine's depth, Q10
     // SNAP in Q10 seconds, mirroring the engine's settle time.
-    const i32 settle = clamp(input.slots[3], 0, 0x7fffffff) >> 21;
-    const bool note = input.note_serial != state.serial;
+    const i32 settle = clamp(input.normalized(params::Id::Snap).toQ31(), 0, 0x7fffffff) >> 21;
+    const bool note = input.noteSerial() != state.serial;
     // The cloth swells only while notes are held and rolls faster at higher
     // tilts; an idle screen is still.
-    const bool holding_notes = input.held_notes != 0 && input.held_notes <= 128;
-    state.swell = snap ? (holding_notes && !input.reduced_motion ? unit : 0)
+    const bool holding_notes = input.heldNotes().valueOr(0) != 0;
+    state.swell = snap ? (holding_notes && !input.reducedMotion() ? unit : 0)
                        : ease(state.swell, holding_notes ? unit : 0, clamp(dt * 6, 0, unit));
     if (state.swell) state.time = (state.time + (dt * (256 + static_cast<i32>(tilt) * 64) >> 10)) & 0xfffff;
-    state.serial = input.note_serial;
-    state.track = input.track;
+    state.serial = input.noteSerial();
+    state.track = input.track().firmwareIndex();
     state.initialized = 1;
 
     Field field;
@@ -145,7 +145,7 @@ inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& 
     field.swell = state.swell;
     for (u32 p = 0; p < 3; ++p) {
         Attractor& a = state.pins[p];
-        const u32 wx = choice(input.slots[knob_x[p]]), wy = choice(input.slots[knob_y[p]]);
+        const u32 wx = choice(input.slots()[knob_x[p]]), wy = choice(input.slots()[knob_y[p]]);
         const bool active = wx && wy;
         if (wx != a.wx || wy != a.wy) { a.wx = wx; a.wy = wy; a.still = 0; }
         else a.still = clamp(a.still + dt, 0, settle);
@@ -193,25 +193,25 @@ inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& 
             outline.points[i] = point;
         }
         if (changed || !outline.key) outline.key = outline.key + 1 ? outline.key + 1 : 1;
-        place(frame, path, center_x * unit, center_y * unit, 2 * unit, path == frame_path ? frame_paint : wire, stroke);
+        place(frame, path, center_x * unit, center_y * unit, 2 * unit, path == frame_path ? frame_paint : wire, Paint::stroke);
     }
 
     for (u32 p = 0; p < 3; ++p) {
         const Attractor& a = state.pins[p];
         const bool settled = a.lx == a.wx && a.ly == a.wy;
         if (a.lx && a.ly) put(frame, dot + p, state, field, static_cast<i32>(a.lx) * unit, static_cast<i32>(a.ly) * unit,
-                              !settled ? sounding : p == held ? holding : placed, fill_and_stroke);
+                              !settled ? sounding : p == held ? holding : placed, Paint::fill_and_stroke);
         else hide(frame, dot + p);
         if (!settled && a.wx && a.wy) put(frame, aim + p, state, field, static_cast<i32>(a.wx) * unit,
-                                          static_cast<i32>(a.wy) * unit, aim_paint, stroke);
+                                          static_cast<i32>(a.wy) * unit, aim_paint, Paint::stroke);
         else hide(frame, aim + p);
     }
     const Attractor& h = state.pins[held];
-    if (h.wx && h.wy) put(frame, ring, state, field, h.x, h.y, ring_paint, stroke);
+    if (h.wx && h.wy) put(frame, ring, state, field, h.x, h.y, ring_paint, Paint::stroke);
     else hide(frame, ring);
     // Encoders cycle pins independently; a grey ring marks Y's pin when it differs.
     const Attractor& hy = state.pins[held_y];
-    if (held_y != held && hy.wx && hy.wy) put(frame, y_ring, state, field, hy.x, hy.y, y_paint, stroke);
+    if (held_y != held && hy.wx && hy.wy) put(frame, y_ring, state, field, hy.x, hy.y, y_paint, Paint::stroke);
     else hide(frame, y_ring);
 
     // Header values in real words: "2 cut", "2 saw", "3:2", "0.4s".

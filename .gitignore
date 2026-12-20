@@ -9,3 +9,4 @@ node_modules/
 *.ldr
 *.tfw
 .DS_Store
+.opxy/

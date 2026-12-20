@@ -25,7 +25,8 @@ int main() {
             input.note_serial += next() % 5 == 0;
             input.held_notes = next() % 9 == 0 ? 0xffffffffu : next() % 4;
             input.reduced_motion = run % 5 == 0;
-            matrixy::display(state, input, frame);
+            const opxy::SynthScreenInput screen{input, input.note_serial != state.serial, {}, {}, {}};
+            matrixy::display(state, screen, frame);
             if (!opxy::draw::valid(frame)) { std::printf("FAIL invalid frame: run %d frame %d\n", run, frame_index); bad = 1; break; }
         }
     }

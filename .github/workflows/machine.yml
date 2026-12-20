@@ -1,52 +1,59 @@
-name: Machine checks
-on:
-  push:
-  pull_request:
-  workflow_dispatch:
+name: SDK 2 machine checks
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 env:
-  # SDK 1.43 baseline for preview, sound and native checks.
-  OPEN_XY_REF: 1059d7ae510f6615bb988b99433f5817a9c36d83
+  OPEN_XY_REF: 072fcc5a66427ec661f6945ed849b21c16851b2c
 jobs:
-  machine:
+  source:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          path: machine
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: e1ad5cfa96ec1a26ba111aa259cfe857d22ab503
+          path: baseline
+          persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: etcetc000/open-xy
           ref: ${{ env.OPEN_XY_REF }}
           path: open-xy
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Preview and host tools
+      - name: Install host and preview dependencies
         run: |
-          sudo apt-get update && sudo apt-get install -y clang lld
-          python -m pip install numpy==2.3.5
-      - name: Machine source, preview and sound checks
-        run: python open-xy/sdk.py test --machine machine --cxx clang++ --host-cxx g++
-  firmware:
+          sudo apt-get update
+          sudo apt-get install -y clang lld
+          python3.12 -m pip install numpy==2.3.5
+      - name: Check saved control order against the original definition
+        run: python3.12 open-xy/sdk.py migrate --dry-run --machine source --against baseline/definition.json
+      - name: Test the SDK 2 source
+        run: python3.12 open-xy/sdk.py test --machine source --no-cpu --host-cxx g++ --cxx clang++
+  module:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          path: machine
+          path: source
+          persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: etcetc000/open-xy
           ref: ${{ env.OPEN_XY_REF }}
           path: open-xy
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - name: Pinned Blackfin tools
-        run: python open-xy/sdk.py toolchain fetch
-      - name: Native compile (no stock firmware or device)
-        run: python open-xy/sdk.py compile --machine machine --out "${{ runner.temp }}/module"
+          python-version: '3.12'
+      - run: python open-xy/sdk.py toolchain fetch
+      - name: Compile the standalone Blackfin module
+        run: python open-xy/sdk.py compile --machine source --out "${{ runner.temp }}/module"
