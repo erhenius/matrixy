@@ -1,10 +1,10 @@
 # matriXY
 
-> **SDK 2 development branch** · [Open-XY 072fcc5a](https://github.com/etcetc000/open-xy/commit/072fcc5a66427ec661f6945ed849b21c16851b2c) · [Original source](https://github.com/erhenius/matrixy/tree/e1ad5cfa96ec1a26ba111aa259cfe857d22ab503)
+> **SDK 2 on main** · [Open-XY SDK 2 · 387f6132](https://github.com/etcetc000/open-xy/commit/387f61321ff725949a370529003f1bffd57339d8) · [SDK 1.43 source](https://github.com/erhenius/matrixy/tree/e1ad5cfa96ec1a26ba111aa259cfe857d22ab503)
 >
 > The synth and terrain display use the SDK 2 contract. The SDK now assigns engine and page numbers. Keep the existing layout for a project reload test. Check all three pins, Tilt, Snap and reduced motion. A Linux host comparison with the SDK 1.46 reference matched 4,096 audio blocks and 2,048 display frames byte for byte.
 >
-> Hardware validation is pending. Use the original source for an installation. The existing release files and build instructions target earlier SDKs.
+> Two host tests and the preview passed. This port uses named Tilt and Snap controls. The saved-control comparison passed. Hardware validation is pending. Use the linked SDK 1.43 revision for older packages and instructions.
 
 ### Check the SDK 2 source
 
@@ -16,7 +16,7 @@ python3.12 ../open-xy/sdk.py test --no-cpu --machine .
 
 ---
 
-An 8×8 pin-matrix synth for the OP-XY (OS 1.2.1, machine API 1.3, builds with Open-XY SDK 1.43), drawn as
+An 8×8 pin-matrix synth for the OP-XY (OS 1.2.1, Open-XY SDK 2), drawn as
 a greyscale 3D wire terrain. Machine ID `matrixy`.
 
 ![matriXY running in the Open-XY browser preview: the 3D wire terrain with three pins, playing the chaos garden preset](https://github.com/frankoooooooo/matrixy/releases/download/v1.0.0/matrixy-screen.png)
@@ -25,7 +25,7 @@ Rows are sources and columns are destinations. Three pins patch them, and
 each pin raises a hill in the mesh where it sits. A pin only reroutes once
 it has rested for the Snap time, so moving pins during a set is silent.
 
-**SDK 1.42 collection build.** The Open-XY 0.0.8 collection for OP-XY OS 1.2.1 includes matriXY as `matrixy`. A fresh build reproduced the baseline firmware digest. The standalone machine also passed the [SDK 1.43 preview, host and Blackfin build checks](https://github.com/erhenius/matrixy/pull/1). [Collection build and verification](https://github.com/erhenius/OP-XY-Mic-Trigger/blob/c6eddfa88a5ca1095d13f3c20a773ff55aa68e36/docs/BUILDING.md#sdk-142-collection-build)
+**Historical SDK 1.42 collection build.** The Open-XY 0.0.8 collection for OP-XY OS 1.2.1 includes matriXY as `matrixy`. A fresh build reproduced the baseline firmware digest. The standalone machine also passed the [SDK 1.43 preview, host and Blackfin build checks](https://github.com/erhenius/matrixy/pull/1). [Collection build and verification](https://github.com/erhenius/OP-XY-Mic-Trigger/blob/c6eddfa88a5ca1095d13f3c20a773ff55aa68e36/docs/BUILDING.md#sdk-142-collection-build)
 
 ## Controls
 
