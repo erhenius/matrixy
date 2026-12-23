@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "matrixy",
   "name": "matriXY",
   "parameters": [
@@ -10,18 +10,47 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "off",
-          "out",
-          "ptch",
-          "fold",
-          "cut",
-          "res",
-          "ring",
-          "crsh",
-          "rate"
+          {
+            "id": "off",
+            "label": "off"
+          },
+          {
+            "id": "out",
+            "label": "out"
+          },
+          {
+            "id": "ptch",
+            "label": "ptch"
+          },
+          {
+            "id": "fold",
+            "label": "fold"
+          },
+          {
+            "id": "cut",
+            "label": "cut"
+          },
+          {
+            "id": "res",
+            "label": "res"
+          },
+          {
+            "id": "ring",
+            "label": "ring"
+          },
+          {
+            "id": "crsh",
+            "label": "crsh"
+          },
+          {
+            "id": "rate",
+            "label": "rate"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 0,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "y1",
@@ -30,18 +59,47 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "off",
-          "sine",
-          "saw",
-          "sqr",
-          "nois",
-          "lfo",
-          "env",
-          "s+h",
-          "bnce"
+          {
+            "id": "off",
+            "label": "off"
+          },
+          {
+            "id": "sine",
+            "label": "sine"
+          },
+          {
+            "id": "saw",
+            "label": "saw"
+          },
+          {
+            "id": "sqr",
+            "label": "sqr"
+          },
+          {
+            "id": "nois",
+            "label": "nois"
+          },
+          {
+            "id": "lfo",
+            "label": "lfo"
+          },
+          {
+            "id": "env",
+            "label": "env"
+          },
+          {
+            "id": "sH",
+            "label": "s+h"
+          },
+          {
+            "id": "bnce",
+            "label": "bnce"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 1,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "tilt",
@@ -50,29 +108,91 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "1:4",
-          "1:3",
-          "1:2",
-          "2:3",
-          "3:4",
-          "1:1",
-          "5:4",
-          "4:3",
-          "3:2",
-          "5:3",
-          "2:1",
-          "5:2",
-          "3:1",
-          "7:2",
-          "4:1",
-          "5:1",
-          "6:1",
-          "7:1",
-          "8:1",
-          "9:1"
+          {
+            "id": "choice0",
+            "label": "1:4"
+          },
+          {
+            "id": "choice1",
+            "label": "1:3"
+          },
+          {
+            "id": "choice2",
+            "label": "1:2"
+          },
+          {
+            "id": "choice3",
+            "label": "2:3"
+          },
+          {
+            "id": "choice4",
+            "label": "3:4"
+          },
+          {
+            "id": "choice5",
+            "label": "1:1"
+          },
+          {
+            "id": "choice6",
+            "label": "5:4"
+          },
+          {
+            "id": "choice7",
+            "label": "4:3"
+          },
+          {
+            "id": "choice8",
+            "label": "3:2"
+          },
+          {
+            "id": "choice9",
+            "label": "5:3"
+          },
+          {
+            "id": "choice10",
+            "label": "2:1"
+          },
+          {
+            "id": "choice11",
+            "label": "5:2"
+          },
+          {
+            "id": "choice12",
+            "label": "3:1"
+          },
+          {
+            "id": "choice13",
+            "label": "7:2"
+          },
+          {
+            "id": "choice14",
+            "label": "4:1"
+          },
+          {
+            "id": "choice15",
+            "label": "5:1"
+          },
+          {
+            "id": "choice16",
+            "label": "6:1"
+          },
+          {
+            "id": "choice17",
+            "label": "7:1"
+          },
+          {
+            "id": "choice18",
+            "label": "8:1"
+          },
+          {
+            "id": "choice19",
+            "label": "9:1"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 2,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "snap",
@@ -83,7 +203,9 @@
         "minimum": 0,
         "maximum": 1000
       },
-      "display": "duration"
+      "slot": 3,
+      "unit": "ms",
+      "caption": "valueWithUnit"
     },
     {
       "id": "x2",
@@ -93,18 +215,47 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "off",
-          "out",
-          "ptch",
-          "fold",
-          "cut",
-          "res",
-          "ring",
-          "crsh",
-          "rate"
+          {
+            "id": "off",
+            "label": "off"
+          },
+          {
+            "id": "out",
+            "label": "out"
+          },
+          {
+            "id": "ptch",
+            "label": "ptch"
+          },
+          {
+            "id": "fold",
+            "label": "fold"
+          },
+          {
+            "id": "cut",
+            "label": "cut"
+          },
+          {
+            "id": "res",
+            "label": "res"
+          },
+          {
+            "id": "ring",
+            "label": "ring"
+          },
+          {
+            "id": "crsh",
+            "label": "crsh"
+          },
+          {
+            "id": "rate",
+            "label": "rate"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 4,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "y2",
@@ -114,18 +265,47 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "off",
-          "sine",
-          "saw",
-          "sqr",
-          "nois",
-          "lfo",
-          "env",
-          "s+h",
-          "bnce"
+          {
+            "id": "off",
+            "label": "off"
+          },
+          {
+            "id": "sine",
+            "label": "sine"
+          },
+          {
+            "id": "saw",
+            "label": "saw"
+          },
+          {
+            "id": "sqr",
+            "label": "sqr"
+          },
+          {
+            "id": "nois",
+            "label": "nois"
+          },
+          {
+            "id": "lfo",
+            "label": "lfo"
+          },
+          {
+            "id": "env",
+            "label": "env"
+          },
+          {
+            "id": "sH",
+            "label": "s+h"
+          },
+          {
+            "id": "bnce",
+            "label": "bnce"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 5,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "x3",
@@ -135,18 +315,47 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "off",
-          "out",
-          "ptch",
-          "fold",
-          "cut",
-          "res",
-          "ring",
-          "crsh",
-          "rate"
+          {
+            "id": "off",
+            "label": "off"
+          },
+          {
+            "id": "out",
+            "label": "out"
+          },
+          {
+            "id": "ptch",
+            "label": "ptch"
+          },
+          {
+            "id": "fold",
+            "label": "fold"
+          },
+          {
+            "id": "cut",
+            "label": "cut"
+          },
+          {
+            "id": "res",
+            "label": "res"
+          },
+          {
+            "id": "ring",
+            "label": "ring"
+          },
+          {
+            "id": "crsh",
+            "label": "crsh"
+          },
+          {
+            "id": "rate",
+            "label": "rate"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 6,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "y3",
@@ -156,18 +365,47 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "off",
-          "sine",
-          "saw",
-          "sqr",
-          "nois",
-          "lfo",
-          "env",
-          "s+h",
-          "bnce"
+          {
+            "id": "off",
+            "label": "off"
+          },
+          {
+            "id": "sine",
+            "label": "sine"
+          },
+          {
+            "id": "saw",
+            "label": "saw"
+          },
+          {
+            "id": "sqr",
+            "label": "sqr"
+          },
+          {
+            "id": "nois",
+            "label": "nois"
+          },
+          {
+            "id": "lfo",
+            "label": "lfo"
+          },
+          {
+            "id": "env",
+            "label": "env"
+          },
+          {
+            "id": "sH",
+            "label": "s+h"
+          },
+          {
+            "id": "bnce",
+            "label": "bnce"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 7,
+      "unit": "none",
+      "caption": "enumLabel"
     }
   ],
   "presets": {
@@ -307,5 +545,131 @@
       "texts": 0,
       "palette": 8
     }
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "x1",
+        false,
+        [
+          "off",
+          "out",
+          "ptch",
+          "fold",
+          "cut",
+          "res",
+          "ring",
+          "crsh",
+          "rate"
+        ]
+      ],
+      [
+        "y1",
+        false,
+        [
+          "off",
+          "sine",
+          "saw",
+          "sqr",
+          "nois",
+          "lfo",
+          "env",
+          "sH",
+          "bnce"
+        ]
+      ],
+      [
+        "tilt",
+        false,
+        [
+          "choice0",
+          "choice1",
+          "choice2",
+          "choice3",
+          "choice4",
+          "choice5",
+          "choice6",
+          "choice7",
+          "choice8",
+          "choice9",
+          "choice10",
+          "choice11",
+          "choice12",
+          "choice13",
+          "choice14",
+          "choice15",
+          "choice16",
+          "choice17",
+          "choice18",
+          "choice19"
+        ]
+      ],
+      [
+        "snap",
+        false,
+        []
+      ],
+      [
+        "x2",
+        false,
+        [
+          "off",
+          "out",
+          "ptch",
+          "fold",
+          "cut",
+          "res",
+          "ring",
+          "crsh",
+          "rate"
+        ]
+      ],
+      [
+        "y2",
+        false,
+        [
+          "off",
+          "sine",
+          "saw",
+          "sqr",
+          "nois",
+          "lfo",
+          "env",
+          "sH",
+          "bnce"
+        ]
+      ],
+      [
+        "x3",
+        false,
+        [
+          "off",
+          "out",
+          "ptch",
+          "fold",
+          "cut",
+          "res",
+          "ring",
+          "crsh",
+          "rate"
+        ]
+      ],
+      [
+        "y3",
+        false,
+        [
+          "off",
+          "sine",
+          "saw",
+          "sqr",
+          "nois",
+          "lfo",
+          "env",
+          "sH",
+          "bnce"
+        ]
+      ]
+    ],
+    "shift": []
   }
 }
